@@ -1,0 +1,179 @@
+{
+  "name": "API-googlesheets-Vue-67700742",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "data",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c3659988-7df1-4c5e-8e85-a9f56fd6bead",
+      "name": "Webhook",
+      "webhookId": "7b3a0180-e48f-4452-bf15-3d627546f2e7"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1o10G0od7eETchsY1ar8CP8Fg9FMe90lZ9ZVbHcqThk4",
+          "mode": "list",
+          "cachedResultName": "ลงทะเบียน_week5",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o10G0od7eETchsY1ar8CP8Fg9FMe90lZ9ZVbHcqThk4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1099872424,
+          "mode": "list",
+          "cachedResultName": "register",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o10G0od7eETchsY1ar8CP8Fg9FMe90lZ9ZVbHcqThk4/edit#gid=1099872424"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "ddf961fd-ad3f-4e3d-84f7-f3452f769727",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "C0sDjKh4N5g48MDN",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f4666eda-98bc-4a07-b5d4-e8cdf1e6f50d",
+              "name": "tdate",
+              "value": "={{ $json['ประทับเวลา'] }}",
+              "type": "string"
+            },
+            {
+              "id": "1f2d7621-06b5-4d3c-bf0b-aec6c0eee070",
+              "name": "id",
+              "value": "={{ $json['รหัสนักศึกษา'] }}",
+              "type": "string"
+            },
+            {
+              "id": "093f0cc3-66fe-448e-8bd9-6c6c313c9cdb",
+              "name": "fullname",
+              "value": "={{ $json['ชื่อ - นามสกุล'] }}",
+              "type": "string"
+            },
+            {
+              "id": "885d1c22-f93b-4e9b-a6d8-c586aae228be",
+              "name": "department",
+              "value": "={{ $json['คณะ'] }}",
+              "type": "string"
+            },
+            {
+              "id": "aaa9d256-8758-49e8-856d-e000a7fd1eb5",
+              "name": "",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        0
+      ],
+      "id": "2e3a2087-6faa-4377-bdcf-08a1cb757a5e",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        624,
+        0
+      ],
+      "id": "92d63244-cc74-4a06-a480-9a60bc115768",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "content": "ชื่อ-สกุล : พศธร ทองบุญชื่น\nรหัสนักศึกษา : 67700742",
+        "height": 192,
+        "width": 448,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        192,
+        -256
+      ],
+      "typeVersion": 1,
+      "id": "4da71c6f-49f8-4a9b-a394-cd307fd9dd59",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "726511a0-81c3-4074-8e1e-a4fb3f3e9bef",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1e23b4746b624b261a2da3651b62dba4517ded82f19a386883d4e7eeb9f670ad"
+  },
+  "id": "5DrcjLwKgpo50myU",
+  "tags": []
+}
